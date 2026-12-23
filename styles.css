@@ -663,6 +663,34 @@ body {
   animation: .55s cubic-bezier(.22, 1, .36, 1) both topic-in;
 }
 
+.reel-angle {
+  margin: .35rem 0 0;
+  padding: .4rem .85rem;
+  border: 1px solid #c47a4a59;
+  border-radius: 999px;
+  background: #c47a4a14;
+  color: var(--accent-bright);
+  font-family: var(--font-body);
+  font-size: clamp(.85rem, 2vw, 1rem);
+  font-weight: 500;
+  max-width: min(92%, 36ch);
+  text-align: center;
+  animation: .55s cubic-bezier(.22, 1, .36, 1) .15s both topic-in;
+}
+
+.reel-angle[hidden], .timer-angle[hidden] {
+  display: none;
+}
+
+.timer-angle {
+  margin: -.25rem 0 0;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: clamp(.8rem, 1.8vw, .95rem);
+  max-width: min(90%, 40ch);
+  text-align: center;
+}
+
 .sr-only {
   clip-path: inset(50%);
   white-space: nowrap;
@@ -1532,7 +1560,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .brand, .stage, .reel.is-landed .reel-phrase, .reel.is-spinning .reel-phrase, .timer-overlay, .timer-overlay-inner, .settings-overlay, .settings-panel, .niche-menu {
+  .brand, .stage, .reel.is-landed .reel-phrase, .reel.is-spinning .reel-phrase, .reel-angle, .timer-overlay, .timer-overlay-inner, .settings-overlay, .settings-panel, .niche-menu {
     animation: none !important;
   }
 }

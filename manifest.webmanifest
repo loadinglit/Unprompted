@@ -1,7 +1,7 @@
 {
-  "name": "Unprompted — 口语练习",
+  "name": "Unprompted — speaking practice",
   "short_name": "Unprompted",
-  "description": "抽取一个值得思考的话题并开口演讲——即兴演讲或深度研究练习,训练临场思维。",
+  "description": "Spin for a topic worth thinking about, then speak. Off-the-cuff or deep-research practice to sharpen your thinking on your feet.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#121816",

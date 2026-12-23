@@ -1,133 +1,175 @@
 /* =====================================================================
- * Unprompted — 口语练习(中文版)
- * 复刻自 https://www.unprompted.cool/ 的独立单页应用
+ * Unprompted — speaking practice
+ * Standalone single-page app modeled on https://www.unprompted.cool/
  * ===================================================================== */
 
 /* ------------------------- 数据 ------------------------- */
 
 const PRACTICE_MODES = [
-  { id: "off-the-cuff", label: "即兴演讲", emoji: "🧠", blurb: "几乎不需要准备,训练快速思考、临场发挥。" },
-  { id: "deep-research", label: "深度研究", emoji: "🔍", blurb: "抽取一个话题,设定研究计时器,准备好后再开始演讲计时。" },
+  { id: "off-the-cuff", label: "Off the cuff", emoji: "🧠", blurb: "Little to no prep. Train quick thinking on your feet." },
+  { id: "deep-research", label: "Deep research", emoji: "🔍", blurb: "Draw a topic, research it against a timer, then start speaking when ready." },
+];
+
+/* Share style: opinion and experience first, instead of definition first. */
+const SHARE_STAGES = ["My take", "My story", "The lesson"];
+const SHARE_GUIDES = [
+  "Say where you stand in one line. Skip the definition.",
+  "Share a moment you lived, saw, or felt.",
+  "What would you tell someone going through it?",
 ];
 
 const MODES = [
   {
     id: "general",
-    label: "综合",
+    label: "General",
     emoji: "✦",
-    topics: ["怀旧", "舒适区", "肌肉记忆", "通勤", "骚扰电话", "语音信箱", "门铃", "旧物传承", "书架", "杂物抽屉", "信息过载", "镜子", "候诊室", "自动更正", "群聊", "剩菜剩饭", "红绿灯", "第一性原理", "第二曲线", "复利思维", "成长型思维", "极简主义", "数字游民", "心流", "孤独感", "亲密关系", "家庭聚会", "城市漫步", "老照片", "时间胶囊"],
+    topics: ["Nostalgia", "Comfort zones", "Muscle memory", "The commute", "Spam calls", "Voicemail", "Doorbells", "Hand-me-downs", "Bookshelves", "The junk drawer", "Information overload", "Mirrors", "Waiting rooms", "Autocorrect", "Group chats", "Leftovers", "Traffic lights", "First principles", "The second curve", "Compounding", "Growth mindset", "Minimalism", "Digital nomads", "Flow", "Loneliness", "Close relationships", "Family reunions", "City walks", "Old photos", "Time capsules"],
   },
   {
     id: "deep-research",
-    label: "深度研究",
+    label: "Deep research",
     emoji: "🔎",
-    topics: ["富兰克林效应", "透明度错觉", "情感预测(影响偏差)", "聚焦错觉", "历史终结错觉", "讽刺过程理论", "情绪标记", "谢林点", "以牙还牙(以及善良策略为何胜出)", "消耗战", "昂贵信号", "志愿者困境", "猎鹿博弈", "鸵鸟效应", "赌场盈利效应", "折中效应", "面额效应", "检察官谬误", "辛普森悖论", "伯克森悖论", "小数定律", "假阳性悖论", "林迪效应", "可得性启发", "代表性启发", "锚定效应", "群体思维", "知识诅咒", "冒名顶替综合征", "决策疲劳", "帕金森琐碎定律", "古德哈特定律", "坎贝尔定律", "自我实现预言", "路西法效应", "斯坦福监狱实验", "米尔格拉姆实验", "沉没成本谬误", "禀赋效应"],
+    topics: ["The Ben Franklin effect", "The illusion of transparency", "Affective forecasting (impact bias)", "The focusing illusion", "The end-of-history illusion", "Ironic process theory", "Affect labeling", "Schelling points", "Tit for tat (and why nice strategies win)", "War of attrition", "Costly signaling", "The volunteer's dilemma", "The stag hunt", "The ostrich effect", "The house money effect", "The compromise effect", "The denomination effect", "The prosecutor's fallacy", "Simpson's paradox", "Berkson's paradox", "The law of small numbers", "The false positive paradox", "The Lindy effect", "The availability heuristic", "The representativeness heuristic", "Anchoring", "Groupthink", "The curse of knowledge", "Impostor syndrome", "Decision fatigue", "Parkinson's law of triviality", "Goodhart's law", "Campbell's law", "Self-fulfilling prophecies", "The Lucifer effect", "The Stanford prison experiment", "The Milgram experiment", "The sunk cost fallacy", "The endowment effect"],
+  },
+  {
+    id: "real-talk",
+    label: "Real talk",
+    emoji: "🫶",
+    // Relatable, opinion-first topics. Always uses the share scaffold.
+    stages: SHARE_STAGES,
+    guides: SHARE_GUIDES,
+    topics: ["Situationships", "Is it ever okay to ghost someone?", "Getting the ick", "Red flags you ignored", "Love bombing", "Breadcrumbing", "Being betrayed by someone close", "Living with a narcissist", "Are we all a little narcissistic?", "Patriarchy in everyday life", "Emotional intelligence", "Overthinking at 2 a.m.", "People pleasing", "Setting boundaries with family", "Trauma dumping", "Therapy speak", "Gaslighting", "Closure you never got", "Friendships that quietly faded", "Being the friend who always texts first", "Attachment styles", "Love languages", "Jealousy", "Forgiveness", "Rejection", "Self-sabotage", "Healing your inner child", "Main character energy", "Delulu is the solulu", "Parasocial relationships", "Doomscrolling", "Being chronically online", "Comparing your life to Instagram", "Validation from likes", "Filters and body image", "FOMO vs. JOMO", "The loneliness epidemic", "Is social media making us lonelier?", "Quarter-life crisis", "Burnout before 25", "Quiet quitting", "Hustle culture vs. the soft life", "Romanticizing your life", "Cancel culture", "Imposter syndrome", "The fear of being perceived", "Living up to your parents' dreams", "Can men and women be just friends?", "Would you rather be liked or respected?", "Dating apps", "Being single by choice", "Toxic positivity", "Bed rotting", "The Sunday scaries", "Mental health days", "Brain rot", "Aura points", "Rizz", "Nepo babies", "Gatekeeping"],
   },
   {
     id: "personal-finance",
-    label: "个人理财",
+    label: "Personal finance",
     emoji: "💰",
-    topics: ["应急基金", "复利", "生活方式膨胀", "沉没成本", "机会成本", "净资产", "现金流", "高息债务", "未雨绸缪", "分散投资", "定投(DCA)", "流动性", "烧钱率", "安全网", "信用评分", "货币时间价值", "风险承受能力", "闲置现金", "订阅陷阱", "财务跑道", "延迟满足", "预算", "记账", "被动收入", "资产配置", "保险杠杆", "税务优化", "债务雪球", "财务自由", "FIRE 运动", "利率", "汇率风险", "通货膨胀"],
+    topics: ["Emergency fund", "Compound interest", "Lifestyle creep", "Sunk cost", "Opportunity cost", "Net worth", "Cash flow", "High-interest debt", "Saving for a rainy day", "Diversification", "Dollar-cost averaging", "Liquidity", "Burn rate", "Safety net", "Credit score", "Time value of money", "Risk tolerance", "Idle cash", "The subscription trap", "Financial runway", "Delayed gratification", "Budgeting", "Tracking expenses", "Passive income", "Asset allocation", "Insurance", "Tax optimization", "The debt snowball", "Financial freedom", "The FIRE movement", "Interest rates", "Currency risk", "Inflation"],
   },
   {
     id: "entrepreneurship",
-    label: "创业",
+    label: "Entrepreneurship",
     emoji: "🚀",
-    topics: ["切身利益", "第一个客户", "现金即氧气", "创始人模式", "学会说不", "分销渠道", "单位经济学", "护城河", "自筹资金", "产品市场契合", "声誉资本", "血汗股权", "苦干与杠杆", "独立创始人", "公开构建", "快速试错", "客户至上", "战略转型", "信任即货币", "一夜成功的神话", "副业天花板", "不完美也要交付", "最小可行实验", "精益创业", "客户开发", "创始人困境", "融资轮次", "估值", "股权稀释", "董事会", "退出策略", "并购"],
+    topics: ["Skin in the game", "Your first customer", "Cash is oxygen", "Founder mode", "Learning to say no", "Distribution", "Unit economics", "Moats", "Bootstrapping", "Product-market fit", "Reputation capital", "Sweat equity", "Hustle vs. leverage", "Solo founders", "Building in public", "Fail fast", "Customer obsession", "The pivot", "Trust as currency", "The overnight success myth", "The side-hustle ceiling", "Ship it imperfect", "Minimum viable experiments", "The lean startup", "Customer development", "The founder's dilemma", "Funding rounds", "Valuation", "Dilution", "The board", "Exit strategy", "Acquisitions"],
   },
   {
     id: "startups",
-    label: "初创公司",
+    label: "Startups",
     emoji: "🌱",
-    topics: ["最小可行产品", "资金跑道", "种子轮", "增长黑客", "客户流失", "网络效应", "烧钱率", "增长势头", "转型", "创始人-市场契合", "滩头市场", "病毒式传播循环", "演示日", "产品债务", "早期采用者", "过早扩张", "收购式招聘", "登月计划", "从零到一", "北极星指标", "留存率", "激活率", "推荐系数", "总可寻址市场(TAM)", "可服务市场(SAM)", "可获取市场(SOM)", "赛道选择", "冷启动", "增长飞轮"],
+    topics: ["Minimum viable product", "Runway", "Seed round", "Growth hacking", "Churn", "Network effects", "Burn rate", "Traction", "Pivoting", "Founder-market fit", "Beachhead market", "Viral loops", "Demo day", "Product debt", "Early adopters", "Premature scaling", "Acqui-hires", "Moonshots", "Zero to one", "North star metric", "Retention", "Activation", "Referral coefficient", "Total addressable market (TAM)", "Serviceable market (SAM)", "Obtainable market (SOM)", "Picking a market", "The cold start problem", "The growth flywheel"],
   },
   {
     id: "tech-ai",
-    label: "科技 / AI",
+    label: "Tech / AI",
     emoji: "🤖",
-    topics: ["黑盒", "训练数据", "提示词工程", "幻觉", "模型漂移", "延迟", "API 调用", "开源", "微调", "上下文窗口", "自动化偏见", "数据护城河", "边界情况", "技术债务", "单点故障", "云端与本地", "推理成本", "合成数据", "反馈回路", "零样本", "注意力机制", "智能体工作流", "涌现能力", "思维链", "检索增强生成(RAG)", "多模态", "对齐问题", "智能体", "向量数据库", "嵌入", "模型压缩", "量化", "知识蒸馏", "边缘计算", "联邦学习", "可解释性"],
+    topics: ["Black boxes", "Training data", "Prompt engineering", "Hallucinations", "Model drift", "Latency", "API calls", "Open source", "Fine-tuning", "Context windows", "Automation bias", "Data moats", "Edge cases", "Technical debt", "Single point of failure", "Cloud vs. local", "Inference cost", "Synthetic data", "Feedback loops", "Zero-shot", "Attention", "Agentic workflows", "Emergent abilities", "Chain of thought", "Retrieval-augmented generation (RAG)", "Multimodality", "The alignment problem", "AI agents", "Vector databases", "Embeddings", "Model compression", "Quantization", "Distillation", "Edge computing", "Federated learning", "Interpretability"],
   },
   {
     id: "fitness",
-    label: "健身",
+    label: "Fitness",
     emoji: "💪",
-    topics: ["渐进式超负荷", "休息日", "肌肉记忆", "动作质量优先于面子", "平台期", "热身", "坚持胜过强度", "减负周", "活动范围", "恢复欠账", "个人纪录", "身体成分", "有氧基础", "灵活性", "酸痛作为信号", "到场训练", "负重呼吸", "意念-肌肉连接", "容量与强度", "习惯叠加", "健身房焦虑", "保持期", "功能性力量", "睡眠也是训练", "训练搭档", "新手红利", "长期运动员", "最大摄氧量", "心率区间", "爆发力", "耐力", "核心力量", "深蹲深度", "硬拉", "卧推", "引体向上", "体态", "超量恢复"],
+    topics: ["Progressive overload", "Rest days", "Muscle memory", "Form over ego", "Plateaus", "Warming up", "Consistency over intensity", "Deload weeks", "Range of motion", "Recovery debt", "Personal records", "Body composition", "Aerobic base", "Mobility", "Soreness as a signal", "Just showing up", "Bracing", "Mind-muscle connection", "Volume vs. intensity", "Habit stacking", "Gym anxiety", "Maintenance phases", "Functional strength", "Sleep is training", "Training partners", "Newbie gains", "The lifelong athlete", "VO2 max", "Heart rate zones", "Explosive power", "Endurance", "Core strength", "Squat depth", "The deadlift", "The bench press", "Pull-ups", "Posture", "Supercompensation"],
   },
   {
     id: "nutrition",
-    label: "营养",
+    label: "Nutrition",
     emoji: "🥗",
-    topics: ["空热量", "蛋白质", "补水", "备餐", "渴望与饥饿", "微量营养素", "膳食纤维", "血糖飙升", "正念饮食", "天然食物", "肠道健康", "欺骗餐", "情绪化进食", "可持续热量缺口", "早餐习惯", "深夜零食", "超加工食品", "吃够", "盘中色彩", "社交饮食", "进食时间", "补剂", "家庭烹饪", "能量可用性", "宏量营养素", "升糖指数", "胰岛素抵抗", "生酮饮食", "间歇性断食", "地中海饮食", "植物蛋白", "乳清蛋白", "益生菌", "抗氧化剂", "慢性炎症"],
+    topics: ["Empty calories", "Protein", "Hydration", "Meal prep", "Cravings vs. hunger", "Micronutrients", "Fiber", "Blood sugar spikes", "Mindful eating", "Whole foods", "Gut health", "Cheat meals", "Emotional eating", "A sustainable deficit", "Breakfast habits", "Late-night snacking", "Ultra-processed food", "Eating enough", "Color on your plate", "Social eating", "Meal timing", "Supplements", "Home cooking", "Energy availability", "Macronutrients", "Glycemic index", "Insulin resistance", "The keto diet", "Intermittent fasting", "The Mediterranean diet", "Plant protein", "Whey protein", "Probiotics", "Antioxidants", "Chronic inflammation"],
   },
   {
     id: "productivity",
-    label: "效率",
+    label: "Productivity",
     emoji: "⚡",
-    topics: ["深度工作", "情境切换", "收件箱清零", "时间盒", "帕金森定律", "两分钟法则", "批量处理", "精力管理", "完成优于完美", "未闭环事项", "专注模式", "会议税", "单任务处理", "晨间手记", "关机仪式", "第二大脑", "拖延", "减少摩擦", "注意力残留", "受保护时间", "产出大于工时", "分心节食", "番茄工作法", "艾森豪威尔矩阵", "GTD", "习惯养成", "目标设定", "心流状态", "时间日志", "精力高峰", "双峰工作法", "深度休息", "数字极简"],
+    topics: ["Deep work", "Context switching", "Inbox zero", "Timeboxing", "Parkinson's law", "The two-minute rule", "Batching", "Energy management", "Done is better than perfect", "Open loops", "Focus mode", "The meeting tax", "Single-tasking", "Morning pages", "Shutdown rituals", "A second brain", "Procrastination", "Reducing friction", "Attention residue", "Protected time", "Output over hours", "A distraction diet", "The Pomodoro technique", "The Eisenhower matrix", "Getting Things Done", "Habit formation", "Goal setting", "Flow states", "Time logs", "Peak energy hours", "Bimodal scheduling", "Deep rest", "Digital minimalism"],
   },
   {
     id: "history",
-    label: "历史",
+    label: "History",
     emoji: "📜",
-    topics: ["柏林墙倒塌", "登月", "印刷术的发明", "大宪章签署", "攻占巴士底狱", "第一届奥运会", "青霉素的发现", "莱特兄弟首飞", "君士坦丁堡陷落", "波士顿倾茶事件", "向华盛顿进军", "丝绸之路的开通", "切尔诺贝利灾难", "长城的建成", "凡尔赛条约", "第一张照片", "苏伊士运河通航", "英国废除奴隶制", "斯普特尼克发射", "佛罗伦萨文艺复兴", "1929 年股市崩盘", "纳尔逊·曼德拉获释", "金字塔的建造", "首次妇女参政胜利", "广岛原子弹", "郑和下西洋", "罗马帝国灭亡", "互联网的发明", "十字军东征", "黑死病", "工业革命", "法国大革命", "美国独立战争", "冷战", "大航海时代", "蒸汽机的发明", "电报的发明", "马可·波罗东游"],
+    topics: ["The fall of the Berlin Wall", "The Moon landing", "The printing press", "The Magna Carta", "The storming of the Bastille", "The first modern Olympics", "The discovery of penicillin", "The Wright brothers' first flight", "The fall of Constantinople", "The Boston Tea Party", "The March on Washington", "The opening of the Silk Road", "Chernobyl", "Building the Great Wall", "The Treaty of Versailles", "The first photograph", "The opening of the Suez Canal", "Britain abolishes slavery", "The launch of Sputnik", "The Florentine Renaissance", "The 1929 stock market crash", "Nelson Mandela's release", "Building the pyramids", "The first women's suffrage victory", "Hiroshima", "Zheng He's voyages", "The fall of Rome", "The invention of the internet", "The Crusades", "The Black Death", "The Industrial Revolution", "The French Revolution", "The American Revolution", "The Cold War", "The Age of Exploration", "The steam engine", "The telegraph", "Marco Polo's travels"],
   },
   {
     id: "literature",
-    label: "文学",
+    label: "Literature",
     emoji: "📚",
-    topics: ["1984", "白鲸", "傲慢与偏见", "百年孤独", "了不起的盖茨比", "罪与罚", "杀死一只知更鸟", "美丽新世界", "奥德赛", "弗兰肯斯坦", "堂吉诃德", "宠儿", "麦田里的守望者", "战争与和平", "第五号屠宰场", "欧内斯特·海明威", "弗朗茨·卡夫卡", "费奥多尔·陀思妥耶夫斯基", "埃德加·爱伦·坡", "詹姆斯·乔伊斯", "艾米莉·狄金森", "马克·吐温", "哈姆雷特", "麦克白", "李尔王", "浮士德", "神曲", "尤利西斯", "追忆似水年华", "局外人", "变形记", "一千零一夜", "伊索寓言", "荷马史诗", "红楼梦", "西游记", "三国演义", "水浒传", "鲁迅", "老舍"],
+    topics: ["1984", "Moby-Dick", "Pride and Prejudice", "One Hundred Years of Solitude", "The Great Gatsby", "Crime and Punishment", "To Kill a Mockingbird", "Brave New World", "The Odyssey", "Frankenstein", "Don Quixote", "Beloved", "The Catcher in the Rye", "War and Peace", "Slaughterhouse-Five", "Ernest Hemingway", "Franz Kafka", "Fyodor Dostoevsky", "Edgar Allan Poe", "James Joyce", "Emily Dickinson", "Mark Twain", "Hamlet", "Macbeth", "King Lear", "Faust", "The Divine Comedy", "Ulysses", "In Search of Lost Time", "The Stranger", "The Metamorphosis", "One Thousand and One Nights", "Aesop's Fables", "The Homeric epics", "Dream of the Red Chamber", "Journey to the West", "Romance of the Three Kingdoms", "Water Margin", "Lu Xun", "Lao She"],
   },
   {
     id: "psychology",
-    label: "心理学",
+    label: "Psychology",
     emoji: "🧠",
-    topics: ["认知失调", "习得性无助", "达克效应", "巴纳姆效应", "光环效应", "首因效应", "近因效应", "从众心理", "旁观者效应", "锚定效应", "框架效应", "损失厌恶", "确认偏误", "幸存者偏差", "禀赋效应", "心理账户", "蔡格尼克效应", "延迟折扣", "基本归因错误", "自我服务偏差", "虚假共识效应", "投射效应", "皮格马利翁效应", "霍桑效应", "自我实现预言", "路西法效应", "群体极化", "责任分散", "习得性乐观", "成长型心态"],
+    topics: ["Cognitive dissonance", "Learned helplessness", "The Dunning-Kruger effect", "The Barnum effect", "The halo effect", "The primacy effect", "The recency effect", "Conformity", "The bystander effect", "Anchoring", "Framing", "Loss aversion", "Confirmation bias", "Survivorship bias", "The endowment effect", "Mental accounting", "The Zeigarnik effect", "Delay discounting", "The fundamental attribution error", "Self-serving bias", "The false consensus effect", "Projection", "The Pygmalion effect", "The Hawthorne effect", "Self-fulfilling prophecies", "The Lucifer effect", "Group polarization", "Diffusion of responsibility", "Learned optimism", "Growth mindset"],
   },
   {
     id: "economics",
-    label: "经济学",
+    label: "Economics",
     emoji: "📈",
-    topics: ["边际效用", "供需法则", "价格弹性", "比较优势", "通货膨胀", "通货紧缩", "滞胀", "货币政策", "财政政策", "量化宽松", "负利率", "挤出效应", "搭便车问题", "公地悲剧", "帕累托最优", "零和博弈", "正和博弈", "逆向选择", "道德风险", "柠檬市场", "价格歧视", "自然垄断", "外部性", "机会成本", "沉没成本谬误", "看不见的手", "凯恩斯主义", "货币主义", "奥地利学派", "行为经济学"],
+    topics: ["Marginal utility", "Supply and demand", "Price elasticity", "Comparative advantage", "Inflation", "Deflation", "Stagflation", "Monetary policy", "Fiscal policy", "Quantitative easing", "Negative interest rates", "Crowding out", "The free-rider problem", "The tragedy of the commons", "Pareto efficiency", "Zero-sum games", "Positive-sum games", "Adverse selection", "Moral hazard", "The market for lemons", "Price discrimination", "Natural monopolies", "Externalities", "Opportunity cost", "The sunk cost fallacy", "The invisible hand", "Keynesianism", "Monetarism", "The Austrian school", "Behavioral economics"],
   },
   {
     id: "marketing",
-    label: "营销",
+    label: "Marketing",
     emoji: "📣",
-    topics: ["品牌资产", "市场定位", "细分市场", "目标客户", "4P 理论", "营销漏斗", "转化率", "获客成本(CAC)", "客户生命周期价值(LTV)", "病毒式营销", "口碑营销", "内容营销", "影响者营销", "邮件营销", "SEO", "差异化", "定价策略", "心理定价", "免费增值模式", "订阅模式", "客户旅程", "净推荐值(NPS)", "复购率", "品牌忠诚度", "定位声明", "渠道策略", "促销策略", "痛点营销", "稀缺效应", "从众效应"],
+    topics: ["Brand equity", "Positioning", "Segmentation", "Target customers", "The 4 Ps", "The marketing funnel", "Conversion rate", "Customer acquisition cost (CAC)", "Customer lifetime value (LTV)", "Viral marketing", "Word of mouth", "Content marketing", "Influencer marketing", "Email marketing", "SEO", "Differentiation", "Pricing strategy", "Psychological pricing", "Freemium", "Subscriptions", "The customer journey", "Net Promoter Score (NPS)", "Repeat purchase rate", "Brand loyalty", "Positioning statements", "Channel strategy", "Promotions", "Pain-point marketing", "Scarcity", "The bandwagon effect"],
   },
   {
     id: "management",
-    label: "管理",
+    label: "Management",
     emoji: "🧭",
-    topics: ["目标管理(MBO)", "OKR", "KPI", "精益管理", "六西格玛", "敏捷开发", "看板", "授权", "激励理论", "马斯洛需求层次", "双因素理论", "情境领导", "变革管理", "组织文化", "扁平化组织", "矩阵组织", "阿米巴经营", "蓝海战略", "波特五力", "SWOT 分析", "平衡计分卡", "决策树", "彼得原理", "管理幅度", "赋能", "对齐", "复盘", "灰度决策", "危机管理", "知识管理"],
+    topics: ["Management by objectives (MBO)", "OKRs", "KPIs", "Lean management", "Six Sigma", "Agile", "Kanban", "Delegation", "Motivation theory", "Maslow's hierarchy of needs", "Two-factor theory", "Situational leadership", "Change management", "Company culture", "Flat organizations", "Matrix organizations", "Amoeba management", "Blue ocean strategy", "Porter's five forces", "SWOT analysis", "The balanced scorecard", "Decision trees", "The Peter principle", "Span of control", "Empowerment", "Alignment", "Retrospectives", "Deciding under ambiguity", "Crisis management", "Knowledge management"],
   },
   {
     id: "philosophy",
-    label: "哲学",
+    label: "Philosophy",
     emoji: "🏛️",
-    topics: ["功利主义", "义务论", "美德伦理", "存在主义", "虚无主义", "犬儒主义", "斯多葛主义", "享乐主义", "自由意志", "决定论", "二元论", "唯物论", "唯心论", "实证主义", "实用主义", "现象学", "认识论", "本体论", "伦理利己主义", "社会契约", "电车难题", "缸中之脑", "忒修斯之船", "中文房间", "道德相对主义", "利他主义", "自我欺骗", "意义感", "幸福论", "西西弗斯神话"],
+    topics: ["Utilitarianism", "Deontology", "Virtue ethics", "Existentialism", "Nihilism", "Cynicism", "Stoicism", "Hedonism", "Free will", "Determinism", "Dualism", "Materialism", "Idealism", "Positivism", "Pragmatism", "Phenomenology", "Epistemology", "Ontology", "Ethical egoism", "The social contract", "The trolley problem", "Brain in a vat", "The ship of Theseus", "The Chinese room", "Moral relativism", "Altruism", "Self-deception", "Meaning", "Eudaimonia", "The myth of Sisyphus"],
   },
   {
     id: "science",
-    label: "科学",
+    label: "Science",
     emoji: "🔬",
-    topics: ["科学方法", "控制变量", "假设检验", "统计显著性", "效应量", "随机对照试验", "双盲实验", "安慰剂效应", "因果推断", "相关不等于因果", "可重复性危机", "预注册", "荟萃分析", "系统综述", "奥卡姆剃刀", "熵", "混沌理论", "涌现", "自组织", "临界点", "蝴蝶效应", "指数增长", "对数尺度", "正态分布", "长尾分布", "幂律", "第一性原理", "还原论", "整体论", "科学范式", "证伪主义"],
+    topics: ["The scientific method", "Control variables", "Hypothesis testing", "Statistical significance", "Effect size", "Randomized controlled trials", "Double-blind studies", "The placebo effect", "Causal inference", "Correlation is not causation", "The replication crisis", "Preregistration", "Meta-analysis", "Systematic reviews", "Occam's razor", "Entropy", "Chaos theory", "Emergence", "Self-organization", "Tipping points", "The butterfly effect", "Exponential growth", "Log scales", "The normal distribution", "Long tails", "Power laws", "First principles", "Reductionism", "Holism", "Paradigm shifts", "Falsifiability"],
   },
   {
     id: "design",
-    label: "设计",
+    label: "Design",
     emoji: "🎨",
-    topics: ["设计思维", "用户研究", "同理心地图", "用户画像", "用户旅程地图", "线框图", "原型", "高保真", "可用性测试", "信息架构", "心智模型", "认知负荷", "希克定律", "费茨定律", "格式塔原理", "视觉层次", "留白", "对比度", "排版", "色彩理论", "无障碍设计", "移动优先", "响应式设计", "设计系统", "组件库", "交互设计", "情感化设计", "极简设计", "暗黑模式", "动效设计"],
+    topics: ["Design thinking", "User research", "Empathy maps", "Personas", "Journey maps", "Wireframes", "Prototypes", "High fidelity", "Usability testing", "Information architecture", "Mental models", "Cognitive load", "Hick's law", "Fitts's law", "Gestalt principles", "Visual hierarchy", "White space", "Contrast", "Typography", "Color theory", "Accessibility", "Mobile first", "Responsive design", "Design systems", "Component libraries", "Interaction design", "Emotional design", "Minimalist design", "Dark mode", "Motion design"],
   },
 ];
 
 const NICHE_MODES = MODES.filter((m) => m.id !== "deep-research");
-const SPEECH_STAGES = ["是什么?", "所以呢?", "然后呢?"];
+const SPEECH_STAGES = ["What?", "So what?", "Now what?"];
 const SPEECH_GUIDES = [
-  "先用一两句话给出定义或解释。",
-  "说说它为什么重要,对谁有影响。",
-  "给出你的观点、例子或下一步行动。",
+  "Define or explain it in a sentence or two.",
+  "Say why it matters and who it affects.",
+  "Give your take, an example, or a next step.",
 ];
+
+/* Angles: drawn alongside the topic to make any topic personal. */
+const ANGLES = [
+  "🌶️ Give your hot take",
+  "📖 Tell a time this happened to you",
+  "🔄 Argue the opposite side",
+  "🧒 Explain it to your younger self",
+  "👩 What would your mom say about it?",
+  "🔮 How will this look in 10 years?",
+  "💌 Give advice to a friend going through it",
+  "😂 Make it funny",
+  "🙊 Share your unpopular opinion",
+  "🎯 Why does this matter to you?",
+  "🤝 Where do you and your friends disagree?",
+  "🪞 What did you get wrong about it before?",
+];
+
+/** Speech structure: a niche can define its own; otherwise the chosen style in settings. */
+function speechScaffold() {
+  const mode = findMode(state.niche);
+  if (mode.stages && mode.guides) return { stages: mode.stages, guides: mode.guides };
+  return shareStyle
+    ? { stages: SHARE_STAGES, guides: SHARE_GUIDES }
+    : { stages: SPEECH_STAGES, guides: SPEECH_GUIDES };
+}
 
 /* ------------------------- 工具函数 ------------------------- */
 
@@ -154,9 +196,9 @@ function formatDuration(seconds) {
   const s = Math.max(0, Math.floor(seconds));
   const m = Math.floor(s / 60);
   const r = s % 60;
-  if (m && r) return `${m} 分钟 ${r} 秒`;
-  if (m) return `${m} 分钟`;
-  return s === 0 ? "0 分钟" : `${r} 秒`;
+  if (m && r) return `${m} min ${r} sec`;
+  if (m) return `${m} min`;
+  return s === 0 ? "0 min" : `${r} sec`;
 }
 
 /* ------------------------- 本地存储 ------------------------- */
@@ -230,6 +272,21 @@ function readResearchWorkspace() {
   } catch {
     return true;
   }
+}
+
+function readFlag(key, fallback) {
+  try {
+    const raw = window.localStorage.getItem(LS_PREFIX + key);
+    return raw === null ? fallback : raw === "true";
+  } catch {
+    return fallback;
+  }
+}
+
+function writeFlag(key, v) {
+  try {
+    window.localStorage.setItem(LS_PREFIX + key, String(v));
+  } catch {}
 }
 
 function writeResearchWorkspace(v) {
@@ -312,6 +369,8 @@ let audioCtx = null;
 let muted = readMuted();
 let recordOn = readRecord();
 let researchWorkspace = readResearchWorkspace();
+let shareStyle = readFlag("share-style", true);
+let anglesOn = readFlag("angles", true);
 let researchWin = null;
 let mediaRecorder = null;
 let mediaStream = null;
@@ -437,6 +496,7 @@ const state = {
   spinning: false,
   landed: null, // 已落定的话题
   shown: null, // 转盘当前显示的话题
+  angle: null, // angle drawn with the landed topic
   phase: "idle", // idle | research | ready | speech | done
   remaining: 0,
   spinCount: 0,
@@ -469,7 +529,7 @@ function build() {
       el("main", { class: "stage" },
         el("div", { class: "stage-body", id: "stage-body" },
           el("div", { class: "controls" },
-            el("div", { class: "mode-switch", id: "mode-switch", role: "radiogroup", "aria-label": "练习模式" },
+            el("div", { class: "mode-switch", id: "mode-switch", role: "radiogroup", "aria-label": "Practice mode" },
               el("span", { class: "mode-thumb", "aria-hidden": "true", id: "mode-thumb" }),
               PRACTICE_MODES.map((m, i) =>
                 el("button", {
@@ -493,7 +553,7 @@ function build() {
                 el("span", { class: "niche-label", id: "niche-label" }),
                 el("span", { class: "niche-caret", "aria-hidden": "true" })
               ),
-              el("div", { class: "niche-menu", id: "niche-menu", role: "listbox", "aria-label": "话题领域", hidden: true },
+              el("div", { class: "niche-menu", id: "niche-menu", role: "listbox", "aria-label": "Topic niche", hidden: true },
                 getNicheModes().map((m, i) =>
                   el("div", {
                     class: "niche-option",
@@ -511,18 +571,19 @@ function build() {
             )
           ),
           el("section", { class: "reel", id: "reel" },
-            el("p", { class: "reel-eyebrow", id: "reel-eyebrow", text: "就绪" }),
-            el("p", { class: "reel-phrase", id: "reel-phrase" })
+            el("p", { class: "reel-eyebrow", id: "reel-eyebrow", text: "Ready" }),
+            el("p", { class: "reel-phrase", id: "reel-phrase" }),
+            el("p", { class: "reel-angle", id: "reel-angle", hidden: true })
           ),
           el("p", { class: "sr-only", "aria-live": "polite", id: "sr-live" })
         ),
         el("div", { class: "actions" },
           el("div", { class: "actions-main", id: "actions-main" },
-            el("button", { type: "button", class: "btn primary", id: "btn-spin", text: "抽取" }),
+            el("button", { type: "button", class: "btn primary", id: "btn-spin", text: "Spin" }),
             el("button", { type: "button", class: "btn secondary", id: "btn-start", disabled: true })
           ),
           el("div", { class: "settings", id: "settings" },
-            el("button", { type: "button", class: "settings-trigger", id: "settings-trigger", "aria-haspopup": "dialog", "aria-expanded": "false", "aria-label": "设置", title: "设置" },
+            el("button", { type: "button", class: "settings-trigger", id: "settings-trigger", "aria-haspopup": "dialog", "aria-expanded": "false", "aria-label": "Settings", title: "Settings" },
               el("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", focusable: "false" },
                 el("path", { d: "M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z" }),
                 el("path", { d: "M19.4 13.05a7.4 7.4 0 0 0 0-2.1l1.7-1.32a.55.55 0 0 0 .13-.7l-1.7-2.94a.55.55 0 0 0-.66-.24l-2 .8a7.6 7.6 0 0 0-1.82-1.05l-.3-2.13A.55.55 0 0 0 14.2 3h-4.4a.55.55 0 0 0-.55.46l-.3 2.13a7.6 7.6 0 0 0-1.82 1.05l-2-.8a.55.55 0 0 0-.66.24L2.77 8.93a.55.55 0 0 0 .13.7L4.6 10.95a7.4 7.4 0 0 0 0 2.1l-1.7 1.32a.55.55 0 0 0-.13.7l1.7 2.94c.14.25.43.35.66.24l2-.8c.55.42 1.16.76 1.82 1.05l.3 2.13c.05.26.28.46.55.46h4.4c.27 0 .5-.2.55-.46l.3-2.13c.66-.29 1.27-.63 1.82-1.05l2 .8c.23.11.52 0 .66-.24l1.7-2.94a.55.55 0 0 0-.13-.7l-1.7-1.32Z" })
@@ -532,7 +593,7 @@ function build() {
         )
       ),
       el("footer", { class: "attribution" },
-        "灵感来源:",
+        "Inspired by ",
         el("a", { href: "https://www.unprompted.cool/", target: "_blank", rel: "noopener noreferrer", text: "unprompted.cool" })
       )
     )
@@ -544,92 +605,100 @@ function buildSettings() {
   return el("div", { class: "settings-overlay", id: "settings-overlay", role: "presentation", hidden: true },
     el("div", { class: "settings-panel", id: "settings-panel", role: "dialog", "aria-modal": "true", "aria-labelledby": "settings-title" },
       el("header", { class: "settings-panel-head" },
-        el("h2", { class: "settings-panel-title", id: "settings-title", text: "设置" }),
-        el("p", { class: "settings-panel-blurb", id: "settings-blurb", text: "计时长度以整分钟为单位。" })
+        el("h2", { class: "settings-panel-title", id: "settings-title", text: "Settings" }),
+        el("p", { class: "settings-panel-blurb", id: "settings-blurb", text: "Timer lengths are in whole minutes." })
       ),
       el("div", { id: "settings-view" },
-        durationField("演讲", state.speechSeconds / 60, 1, 10, (mins) => {
+        durationField("Speech", state.speechSeconds / 60, 1, 10, (mins) => {
           const secs = clampSpeech(mins * 60);
           state.speechSeconds = secs;
           writeSeconds("speech", secs);
           renderSettingsValues();
         }, null, [1, 3, 5, 10]),
-        durationField("研究", state.researchSeconds / 60, 1, 60, (mins) => {
+        durationField("Research", state.researchSeconds / 60, 1, 60, (mins) => {
           const secs = clampResearch(mins * 60);
           state.researchSeconds = secs;
           writeSeconds("research", secs);
           renderSettingsValues();
-        }, "仅深度研究模式", [5, 15, 30, 60]),
+        }, "Deep research mode only", [5, 15, 30, 60]),
         el("div", { class: "settings-mute" },
           el("input", { type: "checkbox", id: "settings-mute-input", checked: muted }),
-          el("label", { for: "settings-mute-input", text: "静音音效" })
+          el("label", { for: "settings-mute-input", text: "Mute sounds" })
         ),
         el("div", { class: "settings-mute" },
           el("input", { type: "checkbox", id: "settings-record-input", checked: recordOn }),
-          el("label", { for: "settings-record-input", text: "演讲时录音(结束后可回放)" })
+          el("label", { for: "settings-record-input", text: "Record while speaking (play back afterwards)" })
         ),
         el("div", { class: "settings-mute" },
           el("input", { type: "checkbox", id: "settings-research-input", checked: researchWorkspace }),
-          el("label", { for: "settings-research-input", text: "研究时打开笔记画板" })
+          el("label", { for: "settings-research-input", text: "Open the notes board while researching" })
         ),
-        el("p", { class: "settings-note", text: "设置将保存到下次使用。" }),
-        el("p", { class: "settings-shortcuts", text: "快捷键:R 抽取 · S 开始 · P 暂停/继续 · M 静音 · Esc 关闭" }),
-        el("button", { type: "button", class: "btn secondary settings-vocab-btn", id: "settings-vocab-btn", text: "词汇管理" }),
-        el("button", { type: "button", class: "btn primary settings-done", id: "settings-done", text: "完成" })
+        el("div", { class: "settings-mute" },
+          el("input", { type: "checkbox", id: "settings-share-input", checked: shareStyle }),
+          el("label", { for: "settings-share-input", text: "Share style: take → story → lesson (off: what → so what → now what)" })
+        ),
+        el("div", { class: "settings-mute" },
+          el("input", { type: "checkbox", id: "settings-angles-input", checked: anglesOn }),
+          el("label", { for: "settings-angles-input", text: "Add a random angle to each topic" })
+        ),
+        el("p", { class: "settings-note", text: "Settings are saved for next time." }),
+        el("p", { class: "settings-shortcuts", text: "Shortcuts: R spin · S start · P pause/resume · M mute · Esc close" }),
+        el("button", { type: "button", class: "btn secondary settings-vocab-btn", id: "settings-vocab-btn", text: "Manage topics" }),
+        el("button", { type: "button", class: "btn primary settings-done", id: "settings-done", text: "Done" })
       ),
       el("div", { id: "vocab-view", hidden: true },
         el("div", { class: "vocab-pick" },
-          el("label", { class: "vocab-pick-label", for: "vocab-select", text: "选择领域" }),
+          el("label", { class: "vocab-pick-label", for: "vocab-select", text: "Choose niche" }),
           el("select", { id: "vocab-select", class: "vocab-select" },
             [...MODES, ...customModes].map((m) => el("option", { value: m.id, text: `${m.emoji} ${m.label}` }))
           ),
           el("span", { class: "vocab-count", id: "vocab-count" })
         ),
         el("div", { class: "vocab-custom-actions" },
-          el("button", { type: "button", class: "btn secondary", id: "vocab-new-niche-btn", text: "＋ 新建领域" }),
-          el("button", { type: "button", class: "btn ghost", id: "vocab-del-niche-btn", text: "删除该领域", hidden: true })
+          el("button", { type: "button", class: "btn secondary", id: "vocab-new-niche-btn", text: "+ New niche" }),
+          el("button", { type: "button", class: "btn ghost", id: "vocab-del-niche-btn", text: "Delete this niche", hidden: true })
         ),
         el("div", { class: "vocab-new-form", id: "vocab-new-form", hidden: true },
-          el("input", { type: "text", id: "vocab-new-name", class: "vocab-new-name", placeholder: "领域名称(如:法律)", maxlength: "20" }),
-          el("input", { type: "text", id: "vocab-new-emoji", class: "vocab-new-emoji", placeholder: "图标(如:⚖️)", maxlength: "4" }),
-          el("button", { type: "button", class: "btn primary", id: "vocab-new-create", text: "创建" }),
-          el("button", { type: "button", class: "btn ghost", id: "vocab-new-cancel", text: "取消" })
+          el("input", { type: "text", id: "vocab-new-name", class: "vocab-new-name", placeholder: "Niche name (e.g. Law)", maxlength: "20" }),
+          el("input", { type: "text", id: "vocab-new-emoji", class: "vocab-new-emoji", placeholder: "Icon (e.g. ⚖️)", maxlength: "4" }),
+          el("button", { type: "button", class: "btn primary", id: "vocab-new-create", text: "Create" }),
+          el("button", { type: "button", class: "btn ghost", id: "vocab-new-cancel", text: "Cancel" })
         ),
         el("div", { class: "vocab-list", id: "vocab-list" }),
         el("div", { class: "vocab-add" },
-          el("input", { type: "text", id: "vocab-input", class: "vocab-input", placeholder: "输入新词汇,回车添加", maxlength: "60" }),
-          el("button", { type: "button", class: "btn primary vocab-add-btn", id: "vocab-add-btn", text: "添加" })
+          el("input", { type: "text", id: "vocab-input", class: "vocab-input", placeholder: "Type a new topic, press Enter to add", maxlength: "60" }),
+          el("button", { type: "button", class: "btn primary vocab-add-btn", id: "vocab-add-btn", text: "Add" })
         ),
         el("details", { class: "vocab-import", id: "vocab-import" },
-          el("summary", { text: "批量导入" }),
-          el("p", { class: "vocab-import-hint", text: "每行一个词汇;可用 LLM 生成后直接粘贴导入,自动去除编号/圆点。" }),
-          el("textarea", { id: "vocab-import-text", class: "vocab-import-text", rows: "6", placeholder: "词汇一\n词汇二\n词汇三" }),
+          el("summary", { text: "Bulk import" }),
+          el("p", { class: "vocab-import-hint", text: "One topic per line. Paste straight from an LLM; numbering and bullets are stripped automatically." }),
+          el("textarea", { id: "vocab-import-text", class: "vocab-import-text", rows: "6", placeholder: "Topic one\nTopic two\nTopic three" }),
           el("div", { class: "vocab-import-actions" },
-            el("button", { type: "button", class: "btn secondary", id: "vocab-import-btn", text: "导入" }),
-            el("button", { type: "button", class: "btn ghost", id: "vocab-reset-btn", text: "恢复默认" })
+            el("button", { type: "button", class: "btn secondary", id: "vocab-import-btn", text: "Import" }),
+            el("button", { type: "button", class: "btn ghost", id: "vocab-reset-btn", text: "Restore defaults" })
           )
         ),
         el("details", { class: "vocab-llm", id: "vocab-llm" },
-          el("summary", { text: "LLM 生成词汇(提示词)" }),
-          el("p", { class: "vocab-llm-hint", text: "复制提示词发给 LLM,让它生成当前领域「数据库里还没有的」新词汇;生成结果粘贴到上方「批量导入」即可。" }),
+          el("summary", { text: "Generate topics with an LLM (prompt)" }),
+          el("p", { class: "vocab-llm-hint", text: "Copy this prompt into an LLM to get new topics for this niche that aren't in your list yet, then paste the result into Bulk import above." }),
           el("div", { class: "vocab-llm-opts" },
-            el("label", { class: "vocab-llm-opts-label", for: "vocab-llm-count", text: "数量" }),
+            el("label", { class: "vocab-llm-opts-label", for: "vocab-llm-count", text: "Count" }),
             el("input", { type: "number", id: "vocab-llm-count", class: "vocab-llm-count", min: "1", max: "50", step: "1", value: "20" }),
-            el("input", { type: "text", id: "vocab-llm-hint", class: "vocab-llm-hint-input", placeholder: "可选:侧重类型(如「关于心理学实验的术语」)", maxlength: "80" }),
-            el("button", { type: "button", class: "btn secondary", id: "vocab-llm-refresh", text: "生成提示词" })
+            el("input", { type: "text", id: "vocab-llm-hint", class: "vocab-llm-hint-input", placeholder: "Optional: focus (e.g. \"famous psychology experiments\")", maxlength: "80" }),
+            el("button", { type: "button", class: "btn secondary", id: "vocab-llm-refresh", text: "Build prompt" })
           ),
           el("textarea", { id: "vocab-llm-prompt", class: "vocab-llm-prompt", rows: "10", readonly: true }),
           el("div", { class: "vocab-llm-actions" },
-            el("button", { type: "button", class: "btn primary", id: "vocab-llm-copy", text: "复制提示词" })
+            el("button", { type: "button", class: "btn primary", id: "vocab-llm-copy", text: "Copy prompt" })
           )
         ),
         el("div", { class: "vocab-backup" },
-          el("button", { type: "button", class: "btn secondary", id: "vocab-export-btn", text: "导出词汇(JSON)" }),
-          el("button", { type: "button", class: "btn secondary", id: "vocab-import-file-btn", text: "导入词汇(JSON)" }),
+          el("button", { type: "button", class: "btn secondary", id: "vocab-export-btn", text: "Export topics (JSON)" }),
+          el("button", { type: "button", class: "btn secondary", id: "vocab-import-file-btn", text: "Import topics (JSON)" }),
           el("input", { type: "file", id: "vocab-file-input", accept: ".json,application/json", hidden: true }),
-          el("p", { class: "vocab-backup-hint", text: "词汇保存在浏览器本地(localStorage)。导出为 JSON 文件可备份、迁移或恢复。" })
+          el("p", { class: "vocab-backup-hint", text: "Topics are saved in this browser (localStorage). Export to JSON to back up, move or restore them." })
         ),
-        el("button", { type: "button", class: "btn ghost vocab-back", id: "vocab-back", text: "← 返回设置" })
+        el("button", { type: "button", class: "btn ghost vocab-back", id: "vocab-back", text: "← Back to settings" })
       )
     )
   );
@@ -655,8 +724,8 @@ function durationField(label, minutes, min, max, onChange, hint, presets) {
       "aria-valuenow": String(Math.round(minutes)),
     }),
     el("div", { class: "duration-ends", "aria-hidden": "true" },
-      el("span", { text: `${min} 分钟` }),
-      el("span", { text: `${max} 分钟` })
+      el("span", { text: `${min} min` }),
+      el("span", { text: `${max} min` })
     ),
     hint ? el("p", { class: "duration-hint", text: hint }) : null
   );
@@ -680,7 +749,7 @@ function durationField(label, minutes, min, max, onChange, hint, presets) {
             onChange(p);
             setValue(p * 60);
           },
-          text: `${p} 分钟`,
+          text: `${p} min`,
         })
       )
     );
@@ -707,20 +776,21 @@ function renderTimerOverlay() {
   const classes = ["timer-overlay"];
   classes.push(done ? "is-done" : "is-live");
   if (research) classes.push("is-research");
-  const ariaLabel = research ? "研究计时" : ready ? "准备演讲" : "演讲计时";
+  const ariaLabel = research ? "Research timer" : ready ? "Ready to speak" : "Speech timer";
 
   if (!overlay) {
     lastFocusedBeforeTimer = document.activeElement;
     overlay = el("div", { class: classes.join(" "), id: "timer-overlay", role: "dialog", "aria-modal": "true", "aria-label": ariaLabel },
       el("div", { class: "timer-overlay-inner" },
         el("p", { class: "timer-topic", id: "timer-topic" }),
-        el("p", { class: "timer-phase", id: "timer-phase", text: "研究中" }),
-        el("ol", { class: "speech-stages", id: "speech-stages", "aria-label": "演讲结构" }),
+        el("p", { class: "timer-angle", id: "timer-angle", hidden: true }),
+        el("p", { class: "timer-phase", id: "timer-phase", text: "Researching" }),
+        el("ol", { class: "speech-stages", id: "speech-stages", "aria-label": "Speech structure" }),
         el("div", { class: "timer-ring", id: "timer-ring", role: "timer" },
           el("span", { class: "timer-digits", id: "timer-digits" })
         ),
         el("p", { class: "timer-status", id: "timer-status", "aria-live": "polite" }),
-        el("p", { class: "timer-record", id: "timer-record", hidden: true, text: "● 录音中" }),
+        el("p", { class: "timer-record", id: "timer-record", hidden: true, text: "● Recording" }),
         el("p", { class: "timer-guide", id: "timer-guide", hidden: true }),
         el("p", { class: "timer-next", id: "timer-next", hidden: true }),
         el("div", { class: "timer-actions", id: "timer-actions" })
@@ -736,6 +806,9 @@ function renderTimerOverlay() {
   const topicEl = document.getElementById("timer-topic");
   topicEl.hidden = !state.landed;
   if (state.landed) topicEl.textContent = state.landed;
+  const angleEl = document.getElementById("timer-angle");
+  angleEl.hidden = !(state.landed && state.angle);
+  if (!angleEl.hidden) angleEl.textContent = state.angle;
 
   // 研究中标记
   document.getElementById("timer-phase").hidden = !research;
@@ -744,8 +817,12 @@ function renderTimerOverlay() {
   const stagesEl = document.getElementById("speech-stages");
   const showStages = state.mode === "off-the-cuff" && speechOrDone();
   stagesEl.hidden = !showStages;
+  const { stages, guides } = speechScaffold();
+  const scaffoldKey = `${state.niche}|${shareStyle}`;
+  if (showStages && stagesEl.dataset.key !== scaffoldKey) stagesEl.replaceChildren();
   if (showStages && stagesEl.children.length === 0) {
-    stagesEl.append(...SPEECH_STAGES.map((label) =>
+    stagesEl.dataset.key = scaffoldKey;
+    stagesEl.append(...stages.map((label) =>
       el("li", { class: "speech-stage is-pending" },
         el("span", { class: "speech-stage-label", text: label })
       )
@@ -761,8 +838,8 @@ function renderTimerOverlay() {
   const guideEl = document.getElementById("timer-guide");
   guideEl.hidden = !showStages;
   if (showStages) {
-    const idx = clamp(stageHitCount() - 1, 0, SPEECH_GUIDES.length - 1);
-    guideEl.textContent = `💡 ${SPEECH_GUIDES[idx]}`;
+    const idx = clamp(stageHitCount() - 1, 0, guides.length - 1);
+    guideEl.textContent = `💡 ${guides[idx]}`;
   }
 
   // 计时圆环与数字
@@ -778,7 +855,7 @@ function renderTimerOverlay() {
   const nextEl = document.getElementById("timer-next");
   nextEl.hidden = !ready;
   if (ready) {
-    nextEl.replaceChildren("接下来:", formatDuration(state.speechSeconds), " 开始演讲。");
+    nextEl.replaceChildren("Next: ", formatDuration(state.speechSeconds), " of speaking.");
   }
 
   // 操作按钮(仅在 phase 变化时重建,避免打断动画与焦点)
@@ -786,13 +863,13 @@ function renderTimerOverlay() {
     const actions = document.getElementById("timer-actions");
     const canPause = state.phase === "research" || state.phase === "speech";
     const buttons = [
-      research ? el("button", { type: "button", class: "btn primary", onclick: finishResearchEarly, text: "研究完成" }) : null,
-      research ? el("button", { type: "button", class: "btn secondary", onclick: openResearchWindow, text: "笔记" }) : null,
-      ready ? el("button", { type: "button", class: "btn primary", onclick: startSpeechFromReady, text: "准备开始演讲" }) : null,
-      canPause ? el("button", { type: "button", class: "btn secondary", id: "btn-pause", onclick: pauseResume, text: state.paused ? "继续" : "暂停" }) : null,
-      done && recordedBlob ? el("button", { type: "button", class: "btn secondary", id: "btn-playback", onclick: togglePlayback, text: "回放录音" }) : null,
-      done ? el("button", { type: "button", class: "btn secondary", id: "btn-share", onclick: shareCard, text: "打卡图片" }) : null,
-      el("button", { type: "button", class: "btn ghost", onclick: closeTimer, text: "关闭" }),
+      research ? el("button", { type: "button", class: "btn primary", onclick: finishResearchEarly, text: "Done researching" }) : null,
+      research ? el("button", { type: "button", class: "btn secondary", onclick: openResearchWindow, text: "Notes" }) : null,
+      ready ? el("button", { type: "button", class: "btn primary", onclick: startSpeechFromReady, text: "Start speaking" }) : null,
+      canPause ? el("button", { type: "button", class: "btn secondary", id: "btn-pause", onclick: pauseResume, text: state.paused ? "Resume" : "Pause" }) : null,
+      done && recordedBlob ? el("button", { type: "button", class: "btn secondary", id: "btn-playback", onclick: togglePlayback, text: "Play recording" }) : null,
+      done ? el("button", { type: "button", class: "btn secondary", id: "btn-share", onclick: shareCard, text: "Share card" }) : null,
+      el("button", { type: "button", class: "btn ghost", onclick: closeTimer, text: "Close" }),
     ].filter(Boolean);
     actions.replaceChildren(...buttons);
     const primary = actions.querySelector(".btn.primary");
@@ -810,11 +887,11 @@ function stageHitCount() {
 }
 
 function statusText() {
-  if (state.paused) return "已暂停";
-  if (researchActive()) return "研究中。";
-  if (state.phase === "ready") return "研究完成。";
-  if (state.phase === "done") return "时间到。";
-  return "开始演讲。";
+  if (state.paused) return "Paused";
+  if (researchActive()) return "Researching.";
+  if (state.phase === "ready") return "Research done.";
+  if (state.phase === "done") return "Time's up.";
+  return "Start speaking.";
 }
 
 /* ------------------------- 主界面渲染 ------------------------- */
@@ -848,19 +925,24 @@ function renderMain() {
   const reel = document.getElementById("reel");
   reel.classList.toggle("is-spinning", state.spinning);
   reel.classList.toggle("is-landed", !!state.landed);
-  document.getElementById("reel-eyebrow").textContent = state.spinning ? "抽取中…" : state.landed ? "你的话题" : "就绪";
+  document.getElementById("reel-eyebrow").textContent = state.spinning ? "Spinning…" : state.landed ? "Your topic" : "Ready";
   document.getElementById("reel-phrase").textContent = state.shown || "";
-  document.getElementById("sr-live").textContent = state.landed ? `你的话题:${state.landed}` : "";
+  const reelAngle = document.getElementById("reel-angle");
+  reelAngle.hidden = !(state.landed && state.angle);
+  reelAngle.textContent = reelAngle.hidden ? "" : state.angle;
+  document.getElementById("sr-live").textContent = state.landed
+    ? `Your topic: ${state.landed}${state.angle ? `. Angle: ${state.angle}` : ""}`
+    : "";
 
   // 按钮
   const spinBtn = document.getElementById("btn-spin");
-  spinBtn.textContent = state.spinning ? "抽取中…" : state.landed ? "重新抽取" : "抽取";
+  spinBtn.textContent = state.spinning ? "Spinning…" : state.landed ? "Spin again" : "Spin";
   spinBtn.disabled = state.spinning || timerActive();
 
   const startBtn = document.getElementById("btn-start");
   startBtn.textContent = state.mode === "deep-research"
-    ? `开始 ${formatDuration(state.researchSeconds)} 研究`
-    : `开始 ${formatDuration(state.speechSeconds)} 计时`;
+    ? `Start ${formatDuration(state.researchSeconds)} research`
+    : `Start ${formatDuration(state.speechSeconds)} timer`;
   startBtn.disabled = !state.landed || state.spinning || timerActive();
 
   // inert
@@ -874,7 +956,7 @@ function renderMain() {
 function renderSettingsValues() {
   document.querySelectorAll(".duration-slider").forEach((slider) => {
     const label = slider.closest(".duration-field").querySelector(".duration-label").textContent;
-    const secs = label === "演讲" ? state.speechSeconds : state.researchSeconds;
+    const secs = label === "Speech" ? state.speechSeconds : state.researchSeconds;
     const mins = Math.round(secs / 60);
     slider.value = String(mins);
     slider.setAttribute("aria-valuenow", String(mins));
@@ -882,8 +964,8 @@ function renderSettingsValues() {
     slider.closest(".duration-field").querySelector(".duration-value").textContent = formatDuration(secs);
   });
   document.getElementById("btn-start").textContent = state.mode === "deep-research"
-    ? `开始 ${formatDuration(state.researchSeconds)} 研究`
-    : `开始 ${formatDuration(state.speechSeconds)} 计时`;
+    ? `Start ${formatDuration(state.researchSeconds)} research`
+    : `Start ${formatDuration(state.speechSeconds)} timer`;
 }
 
 /* ------------------------- 启动 ------------------------- */
@@ -896,7 +978,7 @@ try {
   currentIndex = initial.length ? Math.max(0, initial.indexOf(state.shown)) : 0;
   renderMain();
 } catch (err) {
-  console.error("Unprompted 启动失败", err);
+  console.error("Unprompted failed to start", err);
   showErrorScreen();
 }
 
@@ -926,7 +1008,7 @@ function toggleMute() {
   writeMuted(muted);
   const cb = document.getElementById("settings-mute-input");
   if (cb) cb.checked = muted;
-  showToast(muted ? "已静音" : "已开启声音");
+  showToast(muted ? "Sound off" : "Sound on");
 }
 
 /* 打卡分享卡(canvas 生成图片) */
@@ -947,11 +1029,11 @@ function wrapTextLines(ctx, text, maxWidth) {
 }
 
 function shareCard() {
-  const topic = state.landed || state.shown || "口语练习";
+  const topic = state.landed || state.shown || "Speaking practice";
   const mode = practiceMode(state.mode).label;
   const dur = formatDuration(state.speechSeconds);
   const now = new Date();
-  const dateStr = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日`;
+  const dateStr = now.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
   const W = 1080;
   const H = 1350;
   const canvas = document.createElement("canvas");
@@ -974,7 +1056,7 @@ function shareCard() {
   ctx.fillText("Unprompted", W / 2, 170);
   ctx.fillStyle = "rgba(244,232,214,.75)";
   ctx.font = "400 34px 'PingFang SC', sans-serif";
-  ctx.fillText("口语练习 · 打卡", W / 2, 240);
+  ctx.fillText("Speaking practice · Done", W / 2, 240);
   ctx.fillStyle = "rgba(244,232,214,.55)";
   ctx.font = "400 30px 'PingFang SC', sans-serif";
   ctx.fillText(dateStr, W / 2, 300);
@@ -998,7 +1080,7 @@ function shareCard() {
 
   ctx.fillStyle = "rgba(244,232,214,.8)";
   ctx.font = "400 38px 'PingFang SC', sans-serif";
-  ctx.fillText(`演讲 ${dur}`, W / 2, 820);
+  ctx.fillText(`Spoke for ${dur}`, W / 2, 820);
 
   // 二维码(本页链接)
   const qrSize = 240;
@@ -1022,7 +1104,7 @@ function shareCard() {
     }
     ctx.fillStyle = "rgba(244,232,214,.55)";
     ctx.font = "400 28px 'PingFang SC', sans-serif";
-    ctx.fillText("扫码打开本页", W / 2, qrY + qrSize + 46);
+    ctx.fillText("Scan to open", W / 2, qrY + qrSize + 46);
   } else {
     ctx.fillStyle = "rgba(244,232,214,.55)";
     ctx.font = "400 26px 'PingFang SC', sans-serif";
@@ -1031,23 +1113,23 @@ function shareCard() {
 
   ctx.fillStyle = "rgba(244,232,214,.45)";
   ctx.font = "400 28px 'PingFang SC', sans-serif";
-  ctx.fillText("由 Unprompted 生成", W / 2, H - 90);
+  ctx.fillText("Made with Unprompted", W / 2, H - 90);
 
   canvas.toBlob(async (blob) => {
     if (!blob) return;
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "unprompted-打卡图片.png";
+    a.download = "unprompted-share-card.png";
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
     try {
       await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
-      flashButton("btn-share", "已保存并复制 ✓");
+      flashButton("btn-share", "Saved and copied ✓");
     } catch {
-      flashButton("btn-share", "已保存 ✓");
+      flashButton("btn-share", "Saved ✓");
     }
   }, "image/png");
 }
@@ -1065,6 +1147,7 @@ function pickTopic(pool) {
   currentIndex = Math.max(0, pool.indexOf(topic));
   state.shown = topic;
   state.landed = null;
+  state.angle = null;
   renderMain();
 }
 
@@ -1088,7 +1171,7 @@ let emptyNoticeTimer = null;
 
 function showEmptyNotice() {
   const eyebrow = document.getElementById("reel-eyebrow");
-  eyebrow.textContent = "该领域暂无词汇";
+  eyebrow.textContent = "No topics in this niche yet";
   clearTimeout(emptyNoticeTimer);
   emptyNoticeTimer = setTimeout(() => renderMain(), 1600);
 }
@@ -1104,6 +1187,7 @@ function spin() {
   cancelSpin();
   state.spinning = true;
   state.landed = null;
+  state.angle = null;
   renderMain();
 
   const len = pool.length;
@@ -1120,6 +1204,7 @@ function spin() {
     currentIndex = landIndex;
     state.shown = pool[landIndex];
     state.landed = pool[landIndex];
+    state.angle = anglesOn ? rand(ANGLES) : null;
     state.spinning = false;
     state.spinCount++;
     renderMain();
@@ -1307,7 +1392,7 @@ function togglePlayback() {
   if (recordAudio && !recordAudio.paused) {
     recordAudio.pause();
     recordAudio.currentTime = 0;
-    flashButton("btn-playback", "回放录音");
+    flashButton("btn-playback", "Play recording");
     return;
   }
   if (recordAudioUrl) URL.revokeObjectURL(recordAudioUrl);
@@ -1315,8 +1400,8 @@ function togglePlayback() {
   if (recordAudio) recordAudio.pause();
   recordAudio = new Audio(recordAudioUrl);
   recordAudio.play().catch(() => {});
-  recordAudio.onended = () => flashButton("btn-playback", "回放录音");
-  flashButton("btn-playback", "回放中…");
+  recordAudio.onended = () => flashButton("btn-playback", "Play recording");
+  flashButton("btn-playback", "Playing…");
 }
 
 /* 研究笔记工作台(独立窗口) */
@@ -1326,7 +1411,7 @@ function openResearchWindow() {
     return;
   }
   researchWin = window.open("./research.html", "unprompted_research", "width=980,height=760");
-  if (!researchWin) showToast("请允许弹出窗口以打开研究笔记");
+  if (!researchWin) showToast("Allow pop-ups to open research notes");
 }
 
 /* ------------------------- 交互:计时器 ------------------------- */
@@ -1427,7 +1512,7 @@ function pauseResume() {
     renderTimerOverlay();
   }
   const pb = document.getElementById("btn-pause");
-  if (pb) pb.textContent = state.paused ? "继续" : "暂停";
+  if (pb) pb.textContent = state.paused ? "Resume" : "Pause";
 }
 
 document.getElementById("btn-spin").addEventListener("click", () => spin());
@@ -1502,10 +1587,22 @@ document.getElementById("settings-research-input").addEventListener("change", (e
   writeResearchWorkspace(researchWorkspace);
 });
 
+document.getElementById("settings-share-input").addEventListener("change", (e) => {
+  shareStyle = e.target.checked;
+  writeFlag("share-style", shareStyle);
+});
+
+document.getElementById("settings-angles-input").addEventListener("change", (e) => {
+  anglesOn = e.target.checked;
+  writeFlag("angles", anglesOn);
+  if (!anglesOn) state.angle = null;
+  renderMain();
+});
+
 document.getElementById("settings-done").addEventListener("click", () => setSettingsOpen(false));
 
 /* 通用确认弹窗 */
-function confirmDialog({ title, body, confirmText = "确认", cancelText = "取消", onConfirm }) {
+function confirmDialog({ title, body, confirmText = "Confirm", cancelText = "Cancel", onConfirm }) {
   const back = document.activeElement;
   let closed = false;
   const close = () => {
@@ -1572,10 +1669,10 @@ function setSettingsView(view) {
   vocabViewOpen = view === "vocab";
   document.getElementById("settings-view").hidden = vocabViewOpen;
   document.getElementById("vocab-view").hidden = !vocabViewOpen;
-  document.getElementById("settings-title").textContent = vocabViewOpen ? "词汇管理" : "设置";
+  document.getElementById("settings-title").textContent = vocabViewOpen ? "Manage topics" : "Settings";
   document.getElementById("settings-blurb").textContent = vocabViewOpen
-    ? "自定义各领域的话题词汇,支持单个添加与批量导入。"
-    : "计时长度以整分钟为单位。";
+    ? "Customize the topics in each niche. Add them one by one or in bulk."
+    : "Timer lengths are in whole minutes.";
   if (vocabViewOpen) {
     renderVocab();
     document.getElementById("vocab-select").focus();
@@ -1592,15 +1689,15 @@ function renderVocab() {
         el("button", {
           type: "button",
           class: "vocab-del",
-          "aria-label": `删除「${word}」`,
-          title: "删除",
+          "aria-label": `Delete "${word}"`,
+          title: "Delete",
           onclick: () => deleteWord(i),
           text: "×",
         })
       )
     )
   );
-  document.getElementById("vocab-count").textContent = `${topics.length} 个词汇`;
+  document.getElementById("vocab-count").textContent = `${topics.length} topics`;
   document.getElementById("vocab-select").value = vocabMode;
   document.getElementById("vocab-del-niche-btn").hidden = !vocabMode.startsWith("custom-");
   renderLlmPrompt();
@@ -1654,7 +1751,7 @@ function importWords() {
   renderVocab();
   const btn = document.getElementById("vocab-import-btn");
   const old = btn.textContent;
-  btn.textContent = `已导入 ${added} 个`;
+  btn.textContent = `Imported ${added}`;
   setTimeout(() => { btn.textContent = old; }, 1400);
 }
 
@@ -1662,14 +1759,14 @@ function restoreTopics() {
   const mode = findMode(vocabMode);
   const current = loadTopics(vocabMode);
   confirmDialog({
-    title: "恢复默认词汇?",
-    body: `将把「${mode.label}」领域的所有词汇恢复为内置默认词库,当前 ${current.length} 个自定义词汇将被覆盖,此操作不可撤销。`,
-    confirmText: "确认恢复",
+    title: "Restore default topics?",
+    body: `This resets "${mode.label}" to the built-in topics and replaces your ${current.length} current topics. This can't be undone.`,
+    confirmText: "Restore",
     onConfirm: () => {
       saveTopics(vocabMode, defaultTopics(vocabMode));
       syncTopicsAfterEdit();
       renderVocab();
-      flashButton("vocab-reset-btn", "已恢复默认");
+      flashButton("vocab-reset-btn", "Defaults restored");
     },
   });
 }
@@ -1683,20 +1780,20 @@ function buildLlmPrompt() {
   const shown = existing.slice(0, 60);
   const rest = existing.length - shown.length;
   const lines = [
-    `你是一名专业的词汇策划。请为下面的「${mode.label}」领域生成 ${count} 个新的中文专业术语,用于口语演讲练习。`,
+    `You are an expert topic curator. Generate ${count} new topics for the "${mode.label}" niche, to be used for impromptu speaking practice.`,
     "",
-    "要求:",
-    "1. 每个词汇必须是中文,简洁凝练(一般 2–10 字),适合作为 1–2 分钟即兴演讲的话题;",
-    "2. 必须是该领域的专业术语或值得深入讨论的概念,优先选择有深度、有辨析空间、能引发思考的词;",
-    "3. 不得与下方「已有词汇」重复——必须避开数据库里已经存在的词;",
-    hint ? `4. 侧重类型:${hint};` : "4. 尽量覆盖该领域的多个子方向,使词汇类型多样;",
-    "5. 不要编号、不要圆点、不要解释或例句,每行只输出一个词汇。",
+    "Requirements:",
+    "1. Each topic must be in English and short (usually 1–6 words), suitable for a 1–2 minute impromptu talk;",
+    "2. Each must be a real term or concept from this field worth discussing; prefer ones with depth that invite an opinion;",
+    "3. Do not repeat anything from the existing topics listed below;",
+    hint ? `4. Focus on: ${hint};` : "4. Cover several sub-areas of the field so the list is varied;",
+    "5. No numbering, bullets, explanations or examples. Output one topic per line.",
     "",
-    "已有词汇(请勿重复):",
+    "Existing topics (do not repeat):",
     ...shown.map((w) => `· ${w}`),
-    ...(rest > 0 ? [`· ……(其余 ${rest} 个省略)`] : []),
+    ...(rest > 0 ? [`· … (${rest} more not shown)`] : []),
     "",
-    "请直接输出词汇列表(每行一个):",
+    "Output the list now, one topic per line:",
   ];
   return lines.join("\n");
 }
@@ -1721,7 +1818,7 @@ async function copyLlmPrompt() {
     document.execCommand("copy");
     ta.setSelectionRange(0, 0);
   }
-  flashButton("vocab-llm-copy", "已复制 ✓");
+  flashButton("vocab-llm-copy", "Copied ✓");
 }
 
 /* 词汇备份:导出 / 导入 JSON */
@@ -1735,12 +1832,12 @@ function exportTopics() {
   const a = document.createElement("a");
   const date = new Date().toISOString().slice(0, 10).replace(/-/g, "");
   a.href = url;
-  a.download = `unprompted-词汇备份-${date}.json`;
+  a.download = `unprompted-topics-backup-${date}.json`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
-  flashButton("vocab-export-btn", "已导出 ✓");
+  flashButton("vocab-export-btn", "Exported ✓");
 }
 
 function importTopicsFile(file) {
@@ -1764,16 +1861,16 @@ function importTopicsFile(file) {
       syncTopicsAfterEdit();
       renderVocab();
       confirmDialog({
-        title: "导入完成",
-        body: `已从文件导入 ${modes} 个领域的 ${imported} 个词汇,并覆盖本地对应词库。`,
-        confirmText: "好的",
+        title: "Import complete",
+        body: `Imported ${imported} topics across ${modes} niches from the file, replacing the matching local lists.`,
+        confirmText: "OK",
         onConfirm: () => {},
       });
     } catch {
       confirmDialog({
-        title: "导入失败",
-        body: "无法解析该文件。请确认选择的是本应用导出的 JSON 备份文件。",
-        confirmText: "好的",
+        title: "Import failed",
+        body: "Couldn't read that file. Make sure it's a JSON backup exported from this app.",
+        confirmText: "OK",
         onConfirm: () => {},
       });
     }
@@ -1817,7 +1914,7 @@ function createCustomNiche() {
   const emojiEl = document.getElementById("vocab-new-emoji");
   const name = nameEl.value.trim();
   if (!name) {
-    flashButton("vocab-new-create", "请输入名称");
+    flashButton("vocab-new-create", "Enter a name");
     return;
   }
   const emoji = (emojiEl.value.trim() || "📌").slice(0, 4);
@@ -1832,16 +1929,16 @@ function createCustomNiche() {
   document.getElementById("vocab-new-form").hidden = true;
   document.getElementById("vocab-new-niche-btn").hidden = false;
   renderVocab();
-  flashButton("vocab-add-btn", "已创建,添加词汇");
+  flashButton("vocab-add-btn", "Created. Add topics");
   document.getElementById("vocab-input").focus();
 }
 
 function deleteCustomNiche() {
   const mode = findMode(vocabMode);
   confirmDialog({
-    title: "删除该领域?",
-    body: `将永久删除领域「${mode.label}」及其全部词汇,此操作不可撤销。`,
-    confirmText: "删除",
+    title: "Delete this niche?",
+    body: `This permanently deletes "${mode.label}" and all its topics. This can't be undone.`,
+    confirmText: "Delete",
     onConfirm: () => {
       customModes = customModes.filter((m) => m.id !== vocabMode);
       saveCustomModes();
@@ -1939,9 +2036,9 @@ function showErrorScreen() {
   document.getElementById("root").replaceChildren(
     el("div", { class: "error-screen", role: "alert" },
       el("p", { class: "error-screen-mark", text: "Unprompted" }),
-      el("h1", { class: "error-screen-title", text: "出了点问题" }),
-      el("p", { class: "error-screen-body", text: "刷新页面继续练习。你的计时设置仍会保留。" }),
-      el("button", { type: "button", class: "btn primary", onclick: () => location.reload(), text: "重试" })
+      el("h1", { class: "error-screen-title", text: "Something went wrong" }),
+      el("p", { class: "error-screen-body", text: "Refresh to keep practicing. Your timer settings are kept." }),
+      el("button", { type: "button", class: "btn primary", onclick: () => location.reload(), text: "Try again" })
     )
   );
 }

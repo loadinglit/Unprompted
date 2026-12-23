@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>研究笔记 — Unprompted</title>
+    <title>Research notes — Unprompted</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="research.css" />
@@ -12,39 +12,39 @@
     <div class="research-page">
       <header class="research-head">
         <div class="research-head-left">
-          <p class="research-title">研究笔记</p>
-          <p class="research-sub">内容自动保存在本地浏览器</p>
+          <p class="research-title">Research notes</p>
+          <p class="research-sub">Saved automatically in this browser</p>
         </div>
-        <div class="research-tabs" role="tablist" aria-label="笔记类型">
-          <button type="button" id="tab-text" class="research-tab is-active" role="tab" aria-selected="true">文本</button>
-          <button type="button" id="tab-board" class="research-tab" role="tab" aria-selected="false">画板</button>
+        <div class="research-tabs" role="tablist" aria-label="Note type">
+          <button type="button" id="tab-text" class="research-tab is-active" role="tab" aria-selected="true">Text</button>
+          <button type="button" id="tab-board" class="research-tab" role="tab" aria-selected="false">Board</button>
         </div>
       </header>
 
       <section id="panel-text" class="research-panel">
         <div class="md-toolbar">
-          <div class="md-modes" role="tablist" aria-label="Markdown 视图">
-            <button type="button" id="md-mode-edit" class="md-mode is-active" role="tab" aria-selected="true">编辑</button>
-            <button type="button" id="md-mode-split" class="md-mode" role="tab" aria-selected="false">分屏</button>
-            <button type="button" id="md-mode-preview" class="md-mode" role="tab" aria-selected="false">预览</button>
+          <div class="md-modes" role="tablist" aria-label="Markdown view">
+            <button type="button" id="md-mode-edit" class="md-mode is-active" role="tab" aria-selected="true">Edit</button>
+            <button type="button" id="md-mode-split" class="md-mode" role="tab" aria-selected="false">Split</button>
+            <button type="button" id="md-mode-preview" class="md-mode" role="tab" aria-selected="false">Preview</button>
           </div>
-          <span class="md-hint">支持 Markdown,实时预览</span>
+          <span class="md-hint">Markdown supported, live preview</span>
         </div>
         <div class="md-body" id="md-body">
-          <textarea id="notes-text" class="notes-text" placeholder="在这里用 Markdown 记录研究要点、想法、引用…"></textarea>
+          <textarea id="notes-text" class="notes-text" placeholder="Jot down key points, ideas and quotes in Markdown…"></textarea>
           <div id="notes-preview" class="notes-preview" hidden></div>
         </div>
         <div class="research-actions">
-          <button type="button" class="btn secondary" id="btn-dl-text">下载文本(.md)</button>
+          <button type="button" class="btn secondary" id="btn-dl-text">Download text (.md)</button>
         </div>
       </section>
 
       <section id="panel-board" class="research-panel" hidden>
         <div class="board-toolbar">
-          <button type="button" class="btn secondary" id="btn-add-text">＋ 文本框</button>
-          <button type="button" class="btn ghost" id="btn-clear-board">清空画板</button>
-          <button type="button" class="btn ghost" id="btn-del-link" disabled>删除选中连线</button>
-          <span class="board-hint">单击选中 · 双击编辑文字 · 拖拽移动 · 拖右侧圆点连线 · 粘贴图片/文本 · Del 删除</span>
+          <button type="button" class="btn secondary" id="btn-add-text">+ Text box</button>
+          <button type="button" class="btn ghost" id="btn-clear-board">Clear board</button>
+          <button type="button" class="btn ghost" id="btn-del-link" disabled>Delete selected link</button>
+          <span class="board-hint">Click to select · Double-click to edit · Drag to move · Drag the right dot to link · Paste images/text · Del to delete</span>
         </div>
         <div class="board" id="board" tabindex="0">
           <div class="board-canvas" id="board-canvas">
@@ -54,7 +54,7 @@
           </div>
         </div>
         <div class="research-actions">
-          <button type="button" class="btn primary" id="btn-dl-pdf">导出画板(矢量 PDF)</button>
+          <button type="button" class="btn primary" id="btn-dl-pdf">Export board (vector PDF)</button>
         </div>
       </section>
     </div>

@@ -74,7 +74,7 @@ document.getElementById("btn-dl-text").addEventListener("click", () => {
     ta.focus();
     return;
   }
-  download("研究笔记.md", ta.value, "text/markdown;charset=utf-8");
+  download("research-notes.md", ta.value, "text/markdown;charset=utf-8");
 });
 
 /* ---------- 画板 ---------- */
@@ -242,7 +242,7 @@ function makeItemEl(it) {
     const img = document.createElement("img");
     img.src = it.dataUrl;
     img.draggable = false;
-    img.alt = "粘贴的图片";
+    img.alt = "Pasted image";
     wrap.appendChild(img);
   } else {
     wrap.classList.add("board-text");
@@ -282,7 +282,7 @@ function makeItemEl(it) {
     // 连线手柄
     const handle = document.createElement("span");
     handle.className = "board-link-handle";
-    handle.title = "拖拽到另一个节点建立连线";
+    handle.title = "Drag to another node to connect";
     wrap.appendChild(handle);
     handle.addEventListener("pointerdown", (e) => {
       e.preventDefault();
@@ -296,8 +296,8 @@ function makeItemEl(it) {
   del.type = "button";
   del.className = "board-del";
   del.textContent = "×";
-  del.title = "删除节点";
-  del.setAttribute("aria-label", "删除节点");
+  del.title = "Delete node";
+  del.setAttribute("aria-label", "Delete node");
   del.addEventListener("click", (e) => {
     e.stopPropagation();
     e.preventDefault();
@@ -575,7 +575,7 @@ document.getElementById("btn-del-link").addEventListener("click", () => {
 
 document.getElementById("btn-clear-board").addEventListener("click", () => {
   if (!items.length) return;
-  if (window.confirm("确定清空画板吗?此操作不可撤销。")) {
+  if (window.confirm("Clear the whole board? This can't be undone.")) {
     items = [];
     links = [];
     selectedIds.clear();
@@ -628,10 +628,10 @@ async function exportBoardPdf() {
   const btn = document.getElementById("btn-dl-pdf");
   const old = btn.textContent;
   if (!items.length) {
-    alert("画板为空,请先添加内容。");
+    alert("The board is empty. Add something first.");
     return;
   }
-  btn.textContent = "生成中…";
+  btn.textContent = "Generating…";
   btn.disabled = true;
   try {
     const MARGIN = 80;
@@ -727,15 +727,15 @@ async function exportBoardPdf() {
     }
 
     const bytes = await doc.save();
-    download("研究画板.pdf", bytes, "application/pdf");
-    btn.textContent = "已导出 ✓";
+    download("research-board.pdf", bytes, "application/pdf");
+    btn.textContent = "Exported ✓";
   } catch (err) {
-    alert("导出失败:" + err.message);
+    alert("Export failed: " + err.message);
     btn.textContent = old;
   } finally {
     setTimeout(() => {
       btn.disabled = false;
-      if (btn.textContent === "已导出 ✓") btn.textContent = old;
+      if (btn.textContent === "Exported ✓") btn.textContent = old;
     }, 1600);
   }
 }

@@ -1,5 +1,5 @@
 /* Unprompted — Service Worker(离线缓存,版本更新时请递增 CACHE_NAME) */
-const CACHE_NAME = "unprompted-v3";
+const CACHE_NAME = "unprompted-v6-angles";
 const ASSETS = [
   "./",
   "./index.html",
